@@ -27,8 +27,8 @@ Sentinel AI is a professional, runtime-aware AI development platform built as a 
 
 ### 2. Installation
 ```bash
-git clone https://github.com/your-org/sentinel-ai.git
-cd sentinel-ai/sentinel-app
+git clone https://github.com/youh4ck3dme/BuilderSentinel-01.git
+cd BuilderSentinel-01
 npm install
 ```
 

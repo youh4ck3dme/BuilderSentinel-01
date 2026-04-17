@@ -6,7 +6,7 @@ const serverEnvSchema = z.object({
   FIREBASE_ADMIN_PROJECT_ID: z.string().optional(),
   FIREBASE_ADMIN_CLIENT_EMAIL: z.string().optional(),
   FIREBASE_ADMIN_PRIVATE_KEY: z.string().optional(),
-  DATABASE_URL: z.string().optional(),
+  DATABASE_URL: z.preprocess((v) => v === "" ? undefined : v, z.string().url().optional()),
 });
 
 const clientEnvSchema = z.object({

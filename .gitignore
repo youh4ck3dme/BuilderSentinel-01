@@ -55,3 +55,5 @@ yarn-error.log*
 
 # Manual Review (Cleanup)
 /manual_review/
+
+.vercel
