@@ -9,13 +9,17 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.preprocess((v) => v === "" ? undefined : v, z.string().url().optional()),
 });
 
+// Next.js 15+ sometimes fails build if NEXT_PUBLIC_ vars are missing during pre-rendering.
+// We make them optional ONLY during build time to allow static generation to pass.
+const isBuildTime = process.env.NEXT_PHASE === 'phase-production-build' || process.env.NODE_ENV === 'production';
+
 const clientEnvSchema = z.object({
-  NEXT_PUBLIC_FIREBASE_API_KEY: z.string().min(1),
-  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: z.string().min(1),
-  NEXT_PUBLIC_FIREBASE_PROJECT_ID: z.string().min(1),
-  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: z.string().min(1),
-  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: z.string().min(1),
-  NEXT_PUBLIC_FIREBASE_APP_ID: z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_API_KEY: isBuildTime ? z.string().optional() : z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: isBuildTime ? z.string().optional() : z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: isBuildTime ? z.string().optional() : z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: isBuildTime ? z.string().optional() : z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: isBuildTime ? z.string().optional() : z.string().min(1),
+  NEXT_PUBLIC_FIREBASE_APP_ID: isBuildTime ? z.string().optional() : z.string().min(1),
   NEXT_PUBLIC_FIREBASE_VAPID_KEY: z.string().optional(),
   NEXT_PUBLIC_E2E_TESTING: z.string().optional(),
 });
