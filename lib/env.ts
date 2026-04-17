@@ -11,7 +11,9 @@ const serverEnvSchema = z.object({
 
 // Next.js 15+ sometimes fails build if NEXT_PUBLIC_ vars are missing during pre-rendering.
 // We make them optional ONLY during build time to allow static generation to pass.
-const isBuildTime = process.env.NEXT_PHASE === 'phase-production-build' || process.env.NODE_ENV === 'production';
+// Only relax validation during the actual build phase, not at runtime.
+// NODE_ENV=production is also true at runtime on Vercel — do NOT use it here.
+const isBuildTime = process.env.NEXT_PHASE === 'phase-production-build';
 
 const clientEnvSchema = z.object({
   NEXT_PUBLIC_FIREBASE_API_KEY: isBuildTime ? z.string().optional() : z.string().min(1),
@@ -43,13 +45,31 @@ const _clientEnv = isTestMode ? {
   NEXT_PUBLIC_FIREBASE_APP_ID: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 });
 
+/**
+ * Normalizes the Firebase Admin private key.
+ * Handles all known corruption vectors from Vercel's env injection:
+ * - BOM (Byte Order Mark) prepended on some platforms
+ * - Extra surrounding quotes from .env file parsing
+ * - Escaped \n sequences that must become real newlines
+ * - Windows-style \r\n sequences
+ */
+function normalizePrivateKey(raw: string | undefined): string | undefined {
+    if (!raw) return undefined;
+    return raw
+        .replace(/\uFEFF/g, "")      // Remove BOM
+        .replace(/\\r\\n/g, "\n")    // Windows-escaped newlines
+        .replace(/\\n/g, "\n")       // Unix-escaped newlines
+        .replace(/\"/g, "")          // Strip any surrounding/embedded quotes
+        .trim();
+}
+
 export const env = {
     geminiApiKeys: _serverEnv.GEMINI_API_KEYS,
     openaiApiKey: _serverEnv.OPENAI_API_KEY,
     firebaseAdmin: {
         projectId: _serverEnv.FIREBASE_ADMIN_PROJECT_ID,
         clientEmail: _serverEnv.FIREBASE_ADMIN_CLIENT_EMAIL,
-        privateKey: _serverEnv.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, "\n").trim(),
+        privateKey: normalizePrivateKey(_serverEnv.FIREBASE_ADMIN_PRIVATE_KEY),
     },
     databaseUrl: _serverEnv.DATABASE_URL,
 } as const;
