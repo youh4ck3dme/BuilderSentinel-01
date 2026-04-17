@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx playwright *)",
+      "Bash(curl -s -X POST https://sentinel-app-psi.vercel.app/api/chat/stream -H 'Content-Type: application/json' -d '{\"prompt\":\"Add a red button with text Click me to index.html\",\"files\":[{\"id\":\"1\",\"name\":\"index.html\",\"content\":\"<div>Hello</div>\",\"language\":\"html\",\"parentId\":null}]}' --max-time 30)",
+      "Bash(curl -s -X POST https://sentinel-app-psi.vercel.app/api/chat/stream -H 'Content-Type: application/json' -d '{\"prompt\":\"Add a red button with text Click me to index.html\",\"files\":[{\"id\":\"1\",\"name\":\"index.html\",\"content\":\"<div>Hello</div>\",\"language\":\"html\",\"parentId\":null}]}' --max-time 30 -N)",
+      "Bash(curl -s -X POST https://sentinel-app-psi.vercel.app/api/chat/stream -H 'Content-Type: application/json' -d '{\"prompt\":\"Add a red button with text Click me\",\"files\":[{\"id\":\"1\",\"name\":\"index.html\",\"content\":\"<div>Hello</div>\",\"language\":\"html\",\"parentId\":null}]}' --max-time 30 -N)",
+      "Bash(curl -s -X POST https://sentinel-app-psi.vercel.app/api/chat -H 'Content-Type: application/json' -d '{\"prompt\":\"Add h2 with text Status OK\",\"files\":[{\"id\":\"1\",\"name\":\"index.html\",\"content\":\"<div>Hello</div>\",\"language\":\"html\",\"parentId\":null}]}' --max-time 30)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://sentinel-app-psi.vercel.app/login)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://sentinel-app-psi.vercel.app/api/chat/stream\" -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"prompt\\\\\":\\\\\"test\\\\\",\\\\\"files\\\\\":[]}\" --max-time 10)",
+      "Bash(curl -s \"https://studio-3396564828-27477.firebaseapp.com/__/auth/handler\" -o /dev/null -w \"%{http_code}\")",
+      "Bash(vercel logs *)",
+      "Bash(npm audit *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\42195\\Documents\\BuilderSentinel-01"
+    ]
+  }
+}

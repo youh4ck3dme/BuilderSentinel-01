@@ -1,0 +1,35 @@
+name: ✨ Feature Request
+description: Suggest an idea for Sentinel AI
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Sentinel AI an even better Build Commander? Let us know!
+  - type: textarea
+    id: feature-description
+    attributes:
+      label: Description of the feature
+      description: What should this feature do?
+      placeholder: I want Sentinel to be able to...
+    validations:
+      required: true
+  - type: textarea
+    id: problem-solved
+    attributes:
+      label: What problem does this solve?
+      description: Explain the use case.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other ways to solve this?
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Alignment check
+      options:
+        - label: I confirm this feature aligns with Sentinel's "Truth-First" and "Modular Architecture" principles.
+          required: true

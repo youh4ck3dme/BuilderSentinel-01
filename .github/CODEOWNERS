@@ -1,0 +1,10 @@
+# Order of precedence: last matching pattern wins.
+
+# Global owners for all files
+*       @sentinel-core
+
+# Specific domain experts
+/lib/ai/    @sentinel-ai-engineers
+/lib/deploy/ @sentinel-deploy-experts
+/lib/guard/  @sentinel-security-audit
+/tests/      @sentinel-quality-assurance

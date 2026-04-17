@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(gcloud --version)",
+      "Bash(gcloud version:*)",
+      "Bash(gcloud iam:*)",
+      "Bash(firebase login:ci --no-localhost)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(list\\(d.get\\('tokens',{}\\).keys\\(\\)\\)[:3]\\)\")",
+      "Bash(node -e ':*)",
+      "Bash(powershell -Command \"Get-Process | Sort-Object CPU -Descending | Select-Object -First 20 Name, Id, CPU, WorkingSet | Format-Table -AutoSize\")",
+      "Bash(powershell -Command \"Get-PSDrive C | Select-Object Used,Free | Format-Table -AutoSize\")",
+      "Bash(powershell -Command ':*)",
+      "Bash(wmic process:*)",
+      "Bash(sort -t',' -k4 -rn)",
+      "Bash(wmic logicaldisk:*)"
+    ]
+  }
+}

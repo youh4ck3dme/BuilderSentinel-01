@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ Sentinel AI
 
-## Getting Started
+**The Intelligent Build Commander.**
 
-First, run the development server:
+Sentinel AI is a professional, runtime-aware AI development platform built as a high-performance Progressive Web App (PWA). It transforms the way developers build, audit, and deploy applications by combining strict AI orchestration with real-time security auditing and honest deployment transparency.
 
+[![CI Status](https://github.com/community/sentinel-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/community/sentinel-ai/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Stability: Release Candidate](https://img.shields.io/badge/Stability-Release_Candidate-blue.svg)](#)
+
+---
+
+## ✨ Key Capabilities
+
+- **Runtime-Aware Generation**: Sentinel understands your target environment (Next.js, React, or Vanilla) and enforces strict compatibility rules.
+- **🛡️ Sentinel Guard**: Integrated security and quality auditing that surfaces critical vulnerabilities before you apply AI changes.
+- **Truth-First Deployment**: Real-time deployment orchestration with honest state reporting. No fake success states—if the provider doesn't confirm it, it's not live.
+- **Live Preview Console**: A high-fidelity preview environment with an intercepted developer console streamed directly to your workspace.
+- **Voice-Enabled Workflow**: Natural language interaction via OpenAI Realtime for hands-free code modifications.
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+- **Node.js**: v20 or higher.
+- **Firebase**: A Firebase project for hosting and persistence.
+- **OpenAI/Gemini**: API Keys for AI orchestration.
+
+### 2. Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-org/sentinel-ai.git
+cd sentinel-ai/sentinel-app
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Configuration
+Copy the example environment file and fill in your keys:
+```bash
+cp .env.local.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Development
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to start building.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🧪 Testing State of the Art
 
-To learn more about Next.js, take a look at the following resources:
+Sentinel AI maintains a rigorous test suite to ensure the "Truth Flow" remains intact.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Unit Tests**: Logic validation for parsers and state machines.
+- **Integration Tests**: Verification of provider adapters and persistence layers.
+- **E2E Tests**: Comprehensive browser-based scenarios using Playwright.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run all checks:
+```bash
+npm run ci:check
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sentinel AI uses Firebase Hosting for rapid delivery.
+```bash
+npx firebase login
+npx firebase deploy --only hosting
+```
+
+---
+
+## 🛠️ Architecture Overview
+
+- **Frontend**: Next.js 16 (App Router), React 19, Tailwind CSS.
+- **State Management**: Zustand (Offline-first / IndexedDB persistence).
+- **AI Engine**: Gemini & OpenAI (Streaming via SSE).
+- **Auditing**: Sentinel Guard (Rule-based heuristics & AI scanning).
+
+## 🛡️ Security
+
+We take security seriously. Please refer to our [SECURITY.md](./SECURITY.md) for vulnerability reporting.
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for our workflow and standards.
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+
+---
+
+*Note: Sentinel AI is currently a Release Candidate. It is stable for staging and team demo environments.*
