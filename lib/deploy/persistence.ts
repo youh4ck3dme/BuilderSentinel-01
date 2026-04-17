@@ -1,22 +1,19 @@
 import { DeploymentRecord } from "@/lib/domain/types";
+import { adminDb } from "@/lib/firebase-admin";
 
-const memoryStore = new Map<string, DeploymentRecord>();
-
-export async function saveDeploymentRecord(record: DeploymentRecord): Promise<void> {
-    memoryStore.set(record.id, record);
+export async function saveDeploymentRecord(uid: string, record: DeploymentRecord): Promise<void> {
+    const deployRef = adminDb.doc(`users/${uid}/projects/${record.projectId}/deployments/${record.id}`);
+    await deployRef.set(record, { merge: true });
 }
 
-export async function getDeploymentRecord(id: string): Promise<DeploymentRecord | null> {
-    return memoryStore.get(id) || null;
+export async function getDeploymentRecord(uid: string, projectId: string, id: string): Promise<DeploymentRecord | null> {
+    const deployRef = adminDb.doc(`users/${uid}/projects/${projectId}/deployments/${id}`);
+    const snap = await deployRef.get();
+    return snap.exists ? (snap.data() as DeploymentRecord) : null;
 }
 
-export async function getDeploymentRecordsByProjectId(projectId: string): Promise<DeploymentRecord[]> {
-    return Array.from(memoryStore.values())
-        .filter(r => r.projectId === projectId)
-        .sort((a, b) => b.createdAt - a.createdAt);
-}
-
-// Added for easy testing clearance
-export function clearPersistenceStore() {
-    memoryStore.clear();
+export async function getDeploymentRecordsByProjectId(uid: string, projectId: string): Promise<DeploymentRecord[]> {
+    const snap = await adminDb.collection(`users/${uid}/projects/${projectId}/deployments`).get();
+    const records = snap.docs.map(d => d.data() as DeploymentRecord);
+    return records.sort((a, b) => b.createdAt - a.createdAt);
 }

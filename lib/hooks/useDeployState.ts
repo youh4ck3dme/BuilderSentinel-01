@@ -51,7 +51,7 @@ export function useDeployState() {
                  pollDeployStatus(data.deploymentId);
             } else {
                  // Immediate terminal sync (edge case)
-                 const finalRes = await fetch(`/api/deploy/status?deploymentId=${data.deploymentId}`);
+                 const finalRes = await fetch(`/api/deploy/status?projectId=${activeProject.id}&deploymentId=${data.deploymentId}`);
                  if (finalRes.ok) {
                      const r: DeploymentRecord = await finalRes.json();
                      updateStatus(r.status, r.url, r.errorMessage, r);
@@ -73,7 +73,7 @@ export function useDeployState() {
             }
 
             try {
-                const res = await fetch(`/api/deploy/status?deploymentId=${deploymentId}`);
+                const res = await fetch(`/api/deploy/status?projectId=${activeProject?.id}&deploymentId=${deploymentId}`);
                 if (!res.ok) return;
 
                 const record: DeploymentRecord = await res.json();

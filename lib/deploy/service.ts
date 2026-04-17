@@ -4,9 +4,9 @@ import { saveDeploymentRecord, getDeploymentRecordsByProjectId, getDeploymentRec
 import { DeploymentRecord } from '@/lib/domain/types';
 import { validateTransition } from './state-machine';
 
-export async function createDeploy(input: DeployInput, requestedBy?: string) {
+export async function createDeploy(input: DeployInput, uid: string) {
     // Check idempotency with existing.jobStatus === 'building'
-    const existingRecords = await getDeploymentRecordsByProjectId(input.project.id);
+    const existingRecords = await getDeploymentRecordsByProjectId(uid, input.project.id);
     const inProgress = existingRecords.find(r => r.jobStatus === 'building');
     
     if (inProgress) {
@@ -25,7 +25,7 @@ export async function createDeploy(input: DeployInput, requestedBy?: string) {
     const initialRecord: DeploymentRecord = {
         id: deploymentId,
         projectId: input.project.id,
-        requestedBy,
+        requestedBy: uid,
         provider: providerId,
         status: 'building', 
         jobStatus: 'building',
@@ -33,7 +33,7 @@ export async function createDeploy(input: DeployInput, requestedBy?: string) {
         updatedAt: Date.now(),
     };
 
-    await saveDeploymentRecord(initialRecord);
+    await saveDeploymentRecord(uid, initialRecord);
 
     const adapter = getProvider(providerId);
 
@@ -60,13 +60,13 @@ export async function createDeploy(input: DeployInput, requestedBy?: string) {
     }
 
     initialRecord.updatedAt = Date.now();
-    await saveDeploymentRecord(initialRecord);
+    await saveDeploymentRecord(uid, initialRecord);
 
     return { deploymentId: initialRecord.id, status: initialRecord.jobStatus, record: initialRecord };
 }
 
-export async function getDeploymentStatus(deploymentId: string) {
-    const record = await getDeploymentRecord(deploymentId);
+export async function getDeploymentStatus(uid: string, projectId: string, deploymentId: string) {
+    const record = await getDeploymentRecord(uid, projectId, deploymentId);
     if (!record) {
         return null;
     }
@@ -91,7 +91,7 @@ export async function getDeploymentStatus(deploymentId: string) {
                  }
                  record.logsSummary = statusResult.logsSummary || record.logsSummary;
                  record.updatedAt = Date.now();
-                 await saveDeploymentRecord(record);
+                 await saveDeploymentRecord(uid, record);
              }
          } catch (e: unknown) {
              console.error('Provider fetch fail', e);

@@ -59,6 +59,10 @@ Run all checks:
 npm run ci:check
 ```
 
+### Staging Smoke Verification
+Before promoting to production, Sentinel AI requires a strict human-in-the-loop staging verification using the real orchestrator and honest Vercel paths.
+Please read the [Staging Verification Protocol](./docs/staging-verification.md) to understand exactly how to perform the mandated end-to-end Smoke verification.
+
 ---
 
 ## 📦 Deployment
